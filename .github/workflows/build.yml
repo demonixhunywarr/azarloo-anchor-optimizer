@@ -1,5 +1,9 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   jar:
     runs-on: ubuntu-latest
@@ -12,3 +16,14 @@ jobs:
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with: { name: mod-jar, path: build/libs/*.jar }
+      - name: Save the jar to the jar branch
+        run: |
+          mkdir out
+          cp build/libs/azarloos-anchor-optimizer-1.0.0.jar out/
+          cd out
+          git init -q -b jar
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add .
+          git commit -qm "Built mod jar"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" jar
