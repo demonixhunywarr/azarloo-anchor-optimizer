@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "azarloo_anchor",
+  "version": "1.0.0",
+  "name": "Azarloo's Anchor Optimizer",
+  "description": "Removes a detonated respawn anchor on your screen right away. Steps aside if another anchor optimizer already handled it.",
+  "authors": ["Azarloo"],
+  "icon": "assets/azarloo_anchor/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.azarloo.anchor.AzarlooAnchor"] },
+  "mixins": ["azarloo_anchor.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
